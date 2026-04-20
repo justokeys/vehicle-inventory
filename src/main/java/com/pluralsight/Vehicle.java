@@ -8,13 +8,6 @@ public class Vehicle {
     private double price;
 
 
-    public Vehicle() {
-        this.vehicleId = 0;
-        this.makeModel = "";
-        this.color = "";
-        this.odometerReading = 0;
-        this.price = 0.0;
-    }
 
     public Vehicle(int vehicleId, String makeModel, String color, int odometerReading, double price) {
         this.vehicleId = vehicleId;

@@ -4,9 +4,8 @@ import java.util.Objects;
 import java.util.Scanner;
 
 public class VehicleInventory {
-    Scanner thescanner = new Scanner(System.in);
+   public static Scanner thescanner = new Scanner(System.in);
     public static void main(String[] args) {
-        Scanner thescanner = new Scanner(System.in);
         Vehicle[] vehicleList = new Vehicle[20];
         vehicleList[0] = new Vehicle(101121, "ford explorer", "red", 45000, 13500);
         vehicleList[1] = new Vehicle(101122, "toyota camry", "blue", 60000, 11000);
@@ -15,32 +14,56 @@ public class VehicleInventory {
         vehicleList[4] = new Vehicle(101125, "subaru outback", "green", 55000, 14500);
         vehicleList[5] = new Vehicle(101126, "jeep wrangler", "yellow", 30000, 16000);
 
+        int counter = vCounter();
+
+        System.out.println(counter);
 
 
+        System.out.println("What do you want to do?");
+        System.out.println(" 1 - List all vehicles");
+        System.out.println(" 2 - Search by make/model");
+        System.out.println(" 3 - Search by price range");
+        System.out.println(" 4 - Search by color");
+        System.out.println(" 5 - Add a vehicle");
+        System.out.println(" 6 - Quit");
+        System.out.println("Enter your command: ");
+        int command = thescanner.nextInt();
+        switch (command) {
+            case 1:
+                listAllVehicles();
+                break;
+            case 2:
+                findVehiclesByPrice();
+                break;
+            case 5:
+                addAVehicle();
+                break;
+            case 6:
+                return;
+        }
 
-
-        Vehicle ford = vehicleList[0];
-
-        System.out.println(ford.getColor());
-
-        listAllVehicles(vehicleList);
-        String carColor = "color";
-
-
-
-        findVehiclesByColor(vehicleList ,"white");
-
-        findVehiclesById(vehicleList, 101122);
-
-        findVehiclesByPrice(vehicleList,13500 );
 
         System.out.println();
 
     }
+
+  public static void vCounter(Vehicle[] vehicleList) {
+        int count = 0;
+      for (int i = 0; i < vehicleList.length; i++) {
+          count++;
+
+      }
+      System.out.println("Total cars " + count);
+
+
+  }
+
+
+
+
 public static void listAllVehicles ( Vehicle[] vehicleList){
 
         for (int i = 0; i < vehicleList.length; i++) {
-
 
             if(vehicleList[i] != null)
             System.out.println(vehicleList[i].getMakeModel());
@@ -52,7 +75,10 @@ public static void listAllVehicles ( Vehicle[] vehicleList){
 
 }
 
-public static void findVehiclesByColor(Vehicle[] vehicleList ,String carColor){
+public static
+
+public static void findVehiclesByColor(Vehicle[] vehicleList){
+        String carColor = thescanner.nextLine();
 
     for (int i = 0; i < vehicleList.length; i++) {
 
@@ -77,7 +103,11 @@ public static void findVehiclesByColor(Vehicle[] vehicleList ,String carColor){
         }
     }
 
-    public static void findVehiclesByPrice(Vehicle[] vehicleList ,int vPrice){
+    public static void findVehiclesByPrice(Vehicle[] vehicleList){
+
+        System.out.println("what price are you looking for ?");
+
+        int vPrice = thescanner.nextInt();
 
         for (int i = 0; i < vehicleList.length; i++) {
 
@@ -87,6 +117,47 @@ public static void findVehiclesByColor(Vehicle[] vehicleList ,String carColor){
                 }
 
         }
+    }
+
+
+  public Vehicle[] addAVehicle (Vehicle[] vehicleList){
+        for (int i = 0; i < vehicleList.length; i++) {
+
+            if (vehicleList[i] == null)
+            {
+                System.out.println("What is your vehicle id?");
+                int vehicleId1 = thescanner.nextInt();
+
+                System.out.println("What is make and model?");
+
+                String makeModel = thescanner.nextLine();
+
+                System.out.println("What is color?");
+
+                String color1 = thescanner.nextLine();
+
+                System.out.println("What is your odometerReading ?");
+
+                int odoV = thescanner.nextInt();
+
+                System.out.println("what is the price ?");
+
+                double price1 = thescanner.nextDouble()
+            }
+            vehicleList[i] = new Vehicle(vehicleId1, makeModel, color, int odometerReading, double price);
+
+        }
+
+
+
+
+
+
+
+
+        return;
+
+
     }
 
 
