@@ -4,6 +4,7 @@ import java.util.Objects;
 import java.util.Scanner;
 
 public class VehicleInventory {
+    Scanner thescanner = new Scanner(System.in);
     public static void main(String[] args) {
         Scanner thescanner = new Scanner(System.in);
         Vehicle[] vehicleList = new Vehicle[20];
@@ -20,19 +21,26 @@ public class VehicleInventory {
 
         Vehicle ford = vehicleList[0];
 
-        System.out.println(ford.getPrice());
+        System.out.println(ford.getColor());
 
         listAllVehicles(vehicleList);
         String carColor = "color";
 
-        findVehiclesByPrice(vehicleList ,"red");
+
+
+        findVehiclesByColor(vehicleList ,"white");
+
+        findVehiclesById(vehicleList, 101122);
+
+        findVehiclesByPrice(vehicleList,13500 );
+
+        System.out.println();
 
     }
 public static void listAllVehicles ( Vehicle[] vehicleList){
 
-
-
         for (int i = 0; i < vehicleList.length; i++) {
+
 
             if(vehicleList[i] != null)
             System.out.println(vehicleList[i].getMakeModel());
@@ -42,32 +50,50 @@ public static void listAllVehicles ( Vehicle[] vehicleList){
 
 
 
-
-
-
-
-
 }
 
-public static void findVehiclesByPrice(Vehicle[] vehicleList ,String carColor){
+public static void findVehiclesByColor(Vehicle[] vehicleList ,String carColor){
 
     for (int i = 0; i < vehicleList.length; i++) {
 
         if(vehicleList[i] != null)
         if(vehicleList[i].getColor().equals(carColor)){
-            System.out.println(vehicleList[i].getColor() + " S: " + vehicleList[i].getMakeModel());
+            System.out.println(vehicleList[i].getColor() + " : " + vehicleList[i].getMakeModel());
     }
 
-
-
-
     }
-
-
-
-
-
 }
+
+
+    public static void findVehiclesById(Vehicle[] vehicleList ,int vIDNumber){
+
+        for (int i = 0; i < vehicleList.length; i++) {
+
+            if(vehicleList[i] != null)
+                if(vehicleList[i].getVehicleId() == vIDNumber){
+                    System.out.println(vehicleList[i].getVehicleId() + " : " + vehicleList[i].getMakeModel());
+                }
+
+        }
+    }
+
+    public static void findVehiclesByPrice(Vehicle[] vehicleList ,int vPrice){
+
+        for (int i = 0; i < vehicleList.length; i++) {
+
+            if(vehicleList[i] != null)
+                if(vehicleList[i].getPrice() == vPrice){
+                    System.out.println(vehicleList[i].getPrice() + " : " + vehicleList[i].getMakeModel());
+                }
+
+        }
+    }
+
+
+
+
+
+
 
 
 
