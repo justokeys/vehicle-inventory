@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -66,8 +67,6 @@ public class VehicleInventory {
   }
 
 
-
-
 public static void listAllVehicles ( Vehicle[] vehicleList){
 
         for (int i = 0; i < vehicleList.length; i++) {
@@ -78,8 +77,6 @@ public static void listAllVehicles ( Vehicle[] vehicleList){
         }
 
 }
-
-
 
 public static void findVehiclesByColor(Vehicle[] vehicleList){
         String carColor = thescanner.nextLine();
@@ -109,15 +106,24 @@ public static void findVehiclesById(Vehicle[] vehicleList ,int vIDNumber){
 
     public static void findVehiclesByPrice(Vehicle[] vehicleList){
 
-        System.out.println("what price are you looking for ?");
+        Arrays.sort(vehicleList);
 
-        int vPrice = thescanner.nextInt();
+        System.out.println("what price range are you looking for ?");
+
+        String priceRange = thescanner.nextInt();
 
         for (int i = 0; i < vehicleList.length; i++) {
 
-            if(vehicleList[i] != null)
-                if(vehicleList[i].getPrice() == vPrice){
-                    System.out.println(vehicleList[i].getPrice() + " : " + vehicleList[i].getMakeModel());
+            if (priceRange.equalsIgnoreCase("low")) {
+                System.out.println(vehicleList[i].getPrice() <= 13000);
+            }
+
+
+                    }
+
+
+
+                   // System.out.println(vehicleList[i].getPrice() + " : " + vehicleList[i].getMakeModel());
                 }
 
         }
