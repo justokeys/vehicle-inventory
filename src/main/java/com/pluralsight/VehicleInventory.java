@@ -14,46 +14,53 @@ public class VehicleInventory {
         vehicleList[4] = new Vehicle(101125, "subaru outback", "green", 55000, 14500);
         vehicleList[5] = new Vehicle(101126, "jeep wrangler", "yellow", 30000, 16000);
 
-        int counter = vCounter();
+        int counter = vCounter(vehicleList);
 
-        System.out.println(counter);
+        boolean isRunning = true;
+        while (isRunning ) {
 
 
-        System.out.println("What do you want to do?");
-        System.out.println(" 1 - List all vehicles");
-        System.out.println(" 2 - Search by make/model");
-        System.out.println(" 3 - Search by price range");
-        System.out.println(" 4 - Search by color");
-        System.out.println(" 5 - Add a vehicle");
-        System.out.println(" 6 - Quit");
-        System.out.println("Enter your command: ");
-        int command = thescanner.nextInt();
-        switch (command) {
-            case 1:
-                listAllVehicles();
-                break;
-            case 2:
-                findVehiclesByPrice();
-                break;
-            case 5:
-                addAVehicle();
-                break;
-            case 6:
-                return;
+
+            System.out.println("What do you want to do?");
+            System.out.println(" 1 - List all vehicles");
+            System.out.println(" 2 - Search by make/model");
+            System.out.println(" 3 - Search by price range");
+            System.out.println(" 4 - Search by color");
+            System.out.println(" 5 - Add a vehicle");
+            System.out.println(" 6 - Quit");
+            System.out.println("Enter your command: ");
+            int command = thescanner.nextInt();
+            switch (command) {
+                case 1:
+                    listAllVehicles(vehicleList);
+                    break;
+                case 2:
+                    findVehiclesByPrice(vehicleList);
+                    break;
+                case 5:
+                    addAVehicle(vehicleList);
+                    break;
+                case 6:
+                    isRunning = false;
+            }
+
         }
-
-
-        System.out.println();
 
     }
 
-  public static void vCounter(Vehicle[] vehicleList) {
+  public static int vCounter(Vehicle[] vehicleList) {
         int count = 0;
       for (int i = 0; i < vehicleList.length; i++) {
+          if (vehicleList[i] == null){
+           continue;
+
+          }
           count++;
 
       }
-      System.out.println("Total cars " + count);
+      System.out.println("Current inventory: " + count);
+
+      return count;
 
 
   }
@@ -70,12 +77,9 @@ public static void listAllVehicles ( Vehicle[] vehicleList){
 
         }
 
-
-
-
 }
 
-public static
+
 
 public static void findVehiclesByColor(Vehicle[] vehicleList){
         String carColor = thescanner.nextLine();
@@ -91,7 +95,7 @@ public static void findVehiclesByColor(Vehicle[] vehicleList){
 }
 
 
-    public static void findVehiclesById(Vehicle[] vehicleList ,int vIDNumber){
+public static void findVehiclesById(Vehicle[] vehicleList ,int vIDNumber){
 
         for (int i = 0; i < vehicleList.length; i++) {
 
@@ -120,14 +124,13 @@ public static void findVehiclesByColor(Vehicle[] vehicleList){
     }
 
 
-  public Vehicle[] addAVehicle (Vehicle[] vehicleList){
+  public static void addAVehicle (Vehicle[] vehicleList){
         for (int i = 0; i < vehicleList.length; i++) {
 
-            if (vehicleList[i] == null)
-            {
+            if (vehicleList[i] == null) {
                 System.out.println("What is your vehicle id?");
                 int vehicleId1 = thescanner.nextInt();
-
+                thescanner.nextLine();
                 System.out.println("What is make and model?");
 
                 String makeModel = thescanner.nextLine();
@@ -142,20 +145,15 @@ public static void findVehiclesByColor(Vehicle[] vehicleList){
 
                 System.out.println("what is the price ?");
 
-                double price1 = thescanner.nextDouble()
+                double price1 = thescanner.nextDouble();
+
+                vehicleList[i] = new Vehicle(vehicleId1, makeModel, color1, odoV, price1);
+
+                break;
             }
-            vehicleList[i] = new Vehicle(vehicleId1, makeModel, color, int odometerReading, double price);
 
         }
 
-
-
-
-
-
-
-
-        return;
 
 
     }
